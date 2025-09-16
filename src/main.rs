@@ -25,7 +25,7 @@ fn match_pattern(input_line: &str, pattern: &str) -> bool {
             println!("Invalid syntax: square bracket is not closed");
             process::exit(1);
         };
-        let character_group = &pattern[..end_pos];
+        let character_group = &pattern[1..end_pos];
         return input_line.chars().any(
             |x| character_group.contains(x)
         );
