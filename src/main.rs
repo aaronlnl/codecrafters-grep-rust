@@ -9,6 +9,14 @@ fn match_pattern(input_line: &str, pattern: &str) -> bool {
     else if pattern == "\\d" {
         return input_line.chars().any(|x| x >= '0' && x <= '9');
     }
+    else if pattern == "\\w" {
+        return input_line.chars().any(
+            |x| x >= '0' && x <= '9'
+                || x >= 'a' && x <= 'z'
+                || x >= 'A' && x <= 'Z'
+                || x == '_'
+        );
+    }
     else {
         panic!("Unhandled pattern: {}", pattern)
     }
