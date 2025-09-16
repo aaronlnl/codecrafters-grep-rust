@@ -19,15 +19,23 @@ fn match_pattern(input_line: &str, pattern: &str) -> bool {
                 || x == '_'
         );
     }
-    // Handles match positive character group with '[]'
+    // Handles match positive and negative character group with '[]'
     else if pattern.chars().count() >= 1 && pattern.chars().nth(0).unwrap() == '[' {
         let Some(end_pos) = pattern.find(']') else {
             println!("Invalid syntax: square bracket is not closed");
             process::exit(1);
         };
-        let character_group = &pattern[1..end_pos];
+        // Handles negative character group
+        if pattern.chars().nth(1).unwrap() == '^' {
+            let negative_character_group = &pattern[2..end_pos];
+            return input_line.chars().any(
+            |x| !negative_character_group.contains(x)
+        );
+        }
+        // Handles positive character group
+        let positive_character_group = &pattern[1..end_pos];
         return input_line.chars().any(
-            |x| character_group.contains(x)
+            |x| positive_character_group.contains(x)
         );
     }
     else {
