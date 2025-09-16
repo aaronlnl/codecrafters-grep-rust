@@ -6,15 +6,28 @@ fn match_pattern(input_line: &str, pattern: &str) -> bool {
     if pattern.chars().count() == 1 {
         return input_line.contains(pattern);
     }
+    // Handles match digits with '\d'
     else if pattern == "\\d" {
         return input_line.chars().any(|x| x >= '0' && x <= '9');
     }
+    // Handles match word characters with '\w'
     else if pattern == "\\w" {
         return input_line.chars().any(
             |x| x >= '0' && x <= '9'
                 || x >= 'a' && x <= 'z'
                 || x >= 'A' && x <= 'Z'
                 || x == '_'
+        );
+    }
+    // Handles match positive character group with '[]'
+    else if pattern.chars().count() >= 1 && pattern.chars().nth(0).unwrap() == '[' {
+        let Some(end_pos) = pattern.find(']') else {
+            println!("Invalid syntax: square bracket is not closed");
+            process::exit(1);
+        };
+        let character_group = &pattern[..end_pos];
+        return input_line.chars().any(
+            |x| character_group.contains(x)
         );
     }
     else {
